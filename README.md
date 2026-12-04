@@ -1,60 +1,61 @@
 # Jignesh Patel
 
-**AI Engineer & Architect · Scottsdale, AZ**
+**Principal Data Architect & Engineering Leader** · Scottsdale, AZ
 
-18 years building production data platforms — now applying that foundation to enterprise AI. I specialise in systems that work beyond the demo: grounded retrieval, auditable outputs, eval in CI, and full observability.
+Turning AI agents into reliable engineers — agent loops, MCP, and guardrails. Leading enterprise data teams.
 
-Currently hands-on with LangChain, MCP servers, RAG pipelines, and agentic workflows — and shipping one production-ready AI project per month in public.
+I build systems where AI agents do real engineering work: they write, review, run, and test production data pipelines, with humans approving every change. Agents become reliable engineers when you give them a clear spec, a repeatable loop, and hard stop rules. Otherwise they just make mistakes faster.
+
+My background is 18 years across enterprise data platforms, leading teams at Vixxo, Infosys (Phoenix, Toronto, Dubai, Amsterdam, Pune), and Tech Mahindra.
+
+[jigneshrpatel.dev](https://jigneshrpatel.dev) · [LinkedIn](https://www.linkedin.com/in/jigneshrpatel/)
 
 ---
 
 ## Experience
 
-**Manager / Architect — Data Engineering** · Vixxo · *Aug 2022 – Present*
+**Principal Data Architect — Data Engineering** · Vixxo · *Aug 2022 – Present*
 
-**Technology Lead — Data Engineering** · Infosys · *Dec 2010 – Aug 2022*
+Lead data engineering and architecture for the enterprise data warehouse behind VixxoLens, Power BI, and BusinessObjects for 300+ users. I designed an AI-agent engineering system in Cursor — a harness, role-based skills, and repeatable loops — that builds, tests, and ships production data pipelines under human-approved guardrails.
+
+**Technology Lead** · Infosys · *Dec 2010 – Aug 2022*
 
 **Software Engineer — Data Integration** · Tech Mahindra · *May 2008 – Nov 2010*
 
 ---
 
-## Building in public — 6-month AI engineering series
+## Flagship — [Finance RAG: Ask My 10-Ks](https://github.com/neo-bumblebee-ai/finance-rag)
 
-One production-ready AI project per month. Each one evaluated, containerised, observable, and CI-gated.
+Production RAG for public-company 10-Ks and 10-Qs from SEC EDGAR. A question comes back as a structured answer: claims, a confidence score, and a decision recommendation, with every claim tied to a source.
 
-| Month | Project | Focus | Status |
-|-------|---------|-------|--------|
-| Jan | [Databricks AI Engineering Challenge](https://github.com/neo-bumblebee-ai/databricks-ai-engineering-challenge) | ML pipelines on Databricks | ✅ Complete |
-| Feb | [Traditional RAG Pipeline](https://github.com/neo-bumblebee-ai/traditional-rag-pipeline) | End-to-end retrieval-augmented generation | ✅ Complete |
-| Mar | [Agentic RAG with LangGraph](https://github.com/neo-bumblebee-ai/agentic-rag-langgraph) | Multi-step agentic reasoning | ✅ Complete |
-| Apr | [Finance RAG — Ask My 10-Ks](https://github.com/neo-bumblebee-ai/finance-rag) | Hybrid retrieval · cited answers · decision support | ✅ Complete |
-| May | LLMOps Evaluation Platform | Systematic LLM quality measurement | 🔜 Coming |
-| Jun | Enterprise AI Platform *(capstone)* | Full production AI system, end to end | 🔜 Coming |
+- **Evals in CI.** Every pull request runs a 25-question RAGAS gate. The merge is blocked if faithfulness drops below 0.85, answer relevancy below 0.80, context precision below 0.78, or context recall below 0.75.
+- **Guardrails.** A scope filter and a safety filter (LangChain, gpt-4o-mini) run before GPT-4o, so out-of-scope and unsafe queries never reach the model.
+- **Observability.** Langfuse records cost, latency, and confidence on every request. LangSmith keeps the RAGAS trend.
+- **Citations.** Each claim maps to ticker, filing type, filing date, and page, for example `[AAPL, 10-K, 2024-11-01, Page 3]`.
+
+Retrieval is hybrid BM25 + FAISS with reciprocal rank fusion, then a Cohere rerank, so tickers and exact financial terms survive embedding.
 
 ---
 
-## What I focus on
+## Projects
 
-**Retrieval that works on real data.** Hybrid BM25 + vector search with RRF fusion handles tickers, exact financial terms, and semantic queries that pure vector search misses.
+| Part | Project | Focus | Status |
+|------|---------|-------|--------|
+| — | [Databricks AI Engineering Challenge](https://github.com/neo-bumblebee-ai/databricks-ai-engineering-challenge) | 14-day lakehouse: medallion pipeline, Delta Lake, MLflow, Genie, and Mosaic AI | Shipped |
+| — | [FMUCD Facility Maintenance Analytics](https://github.com/neo-bumblebee-ai/fmucd-facility-maintenance-analytics) | Databricks capstone: medallion model and a ranked long-duration work-order risk queue | Shipped |
+| 2 | [Traditional RAG Pipeline](https://github.com/neo-bumblebee-ai/traditional-rag-pipeline) | Local classical RAG: chunking, embeddings, ChromaDB, and Ollama | Shipped |
+| 3 | [Agentic RAG with LangGraph](https://github.com/neo-bumblebee-ai/agentic-rag-langgraph) | Self-correcting LangGraph loop; hybrid BM25 and dense retrieval with RRF | Shipped |
+| 4 | [Vectorless RAG](https://github.com/neo-bumblebee-ai/vectorless-rag) | BM25 retrieval with no embeddings and no vector store | Shipped |
+| 5 | [Finance RAG — Ask My 10-Ks](https://github.com/neo-bumblebee-ai/finance-rag) | Cited SEC-filing answers, RAGAS gate in CI, guardrails, observability | Shipped |
+| — | Now building in public: Software Factory | Spec-in, tested-PR-out agent harness with skills, MCP tools, guardrails, and evals | In progress |
 
-**Answers you can audit.** Citation enforcement maps every LLM claim to a source document, filing date, and page number.
-
-**Confidence you can act on.** Structured output with confidence scoring and decision recommendations grounded solely in retrieved context.
-
-**Quality that doesn't drift.** RAGAS evaluation in CI blocks any PR that drops faithfulness, relevancy, or precision below threshold.
-
-**Full production visibility.** Langfuse traces every request — cost, latency, and confidence score.
+Part numbers follow the repositories. The numbered series starts at Part 2. Vectorless RAG is Part 4. Finance RAG is Part 5 here so each number is used once; its repository README still says Part 4.
 
 ---
 
 ## Stack
 
-**AI / LLM** — LangChain · LangGraph · OpenAI API · HuggingFace · PEFT/LoRA · RAGAS · Langfuse · MCP Servers  
-**Retrieval** — FAISS · ChromaDB · BM25 · Reciprocal Rank Fusion · Cohere Rerank  
-**Cloud & Infra** — Azure (Synapse · ADF · Data Lake · DevOps) · Docker · Kubernetes · GitHub Actions  
-**Data Engineering** — Databricks · PySpark · Kafka · dbt · Talend · Informatica · Airflow · Netezza · Oracle  
-**BI & Reporting** — Power BI · DAX · MicroStrategy · BusinessObjects
-
----
-
-[LinkedIn](https://linkedin.com/in/jigneshrpatel) · Building in public
+**Agents** — Python, Cursor, MCP, LangChain, LangGraph, OpenAI, RAGAS, Langfuse, LangSmith
+**Data** — AWS (Glue, Step Functions, S3, IAM, CloudWatch), Databricks, PySpark, Delta Lake, Oracle, PostgreSQL
+**BI** — Power BI, BusinessObjects
+**Delivery** — GitHub, Linear, Docker, GitHub Actions
