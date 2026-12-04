@@ -6,7 +6,7 @@ Turning AI agents into reliable engineers — agent loops, MCP, and guardrails. 
 
 I build systems where AI agents do real engineering work: they write, review, run, and test production data pipelines, with humans approving every change. Agents become reliable engineers when you give them a clear spec, a repeatable loop, and hard stop rules. Otherwise they just make mistakes faster.
 
-My background is 18 years across enterprise data platforms, leading teams at Vixxo, Infosys (Phoenix, Toronto, Dubai, Amsterdam, Pune), and Tech Mahindra.
+My background is 18 years across enterprise data platforms, leading teams at Vixxo, Infosys (Phoenix, Toronto, Dubai, Amsterdam, Pune, Mumbai), and Tech Mahindra.
 
 [jigneshrpatel.dev](https://jigneshrpatel.dev) · [LinkedIn](https://www.linkedin.com/in/jigneshrpatel/)
 
