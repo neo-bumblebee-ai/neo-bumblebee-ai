@@ -1,61 +1,73 @@
 # Jignesh Patel
 
-**Principal Data Architect & Engineering Leader** · Scottsdale, AZ
+**Principal Data Architect · I build harnesses that make AI agents ship data pipelines you can trust**
 
-Turning AI agents into reliable engineers — agent loops, MCP, and guardrails. Leading enterprise data teams.
+Scottsdale, AZ · [jigneshrpatel.dev](https://jigneshrpatel.dev) · [LinkedIn](https://www.linkedin.com/in/jigneshrpatel/)
 
-I build systems where AI agents do real engineering work: they write, review, run, and test production data pipelines, with humans approving every change. Agents become reliable engineers when you give them a clear spec, a repeatable loop, and hard stop rules. Otherwise they just make mistakes faster.
+Eighteen years of enterprise data platforms taught me what a pipeline has to survive: late data, schema drift, replays, bad rows. Now I build the layer that lets an AI agent do that work and proves whether it did: a clear spec, a bounded loop, guardrails on every write, and hidden tests the agent never sees.
 
-My background is 18 years across enterprise data platforms, leading teams at Vixxo, Infosys (Phoenix, Toronto, Dubai, Amsterdam, Pune, Mumbai), and Tech Mahindra.
+---
 
-[jigneshrpatel.dev](https://jigneshrpatel.dev) · [LinkedIn](https://www.linkedin.com/in/jigneshrpatel/)
+## Flagship: [FlowSmith](https://github.com/neo-bumblebee-ai/flowsmith)
+
+A six-agent harness that turns a data-engineering spec into a tested, reviewed pipeline, and measures how well it did.
+
+| | |
+| --- | --- |
+| **First live run** | 3 of 7 specs passed. Every failure was in my harness, not the model. |
+| **After fixing the harness** | 7 of 7, each on the first attempt, same model, no prompt changes. |
+| **Today** | 11 of 11 specs pass live on Claude Opus 5.5, graded by 28 hidden tests. |
+| **Variance** | The hardest spec run five times: 4 of 5. Reported as measured. |
+| **Cost** | Every run priced per agent. One ablation cut review cost from $2.22 to $0.10 and showed where that cost went instead. |
+
+What it builds is a real warehouse on synthetic data: SCD2 dimensions, facts with late arrivals, data-quality rules, restartable batches, CDC, schema-drift handling, a streaming path, one automated daily load, and a reporting layer.
+
+- [**Run Explorer**](https://neo-bumblebee-ai.github.io/flowsmith/explorer/): replay every agent call, tool call and guardrail check, with cost by agent
+- [**Warehouse report**](https://neo-bumblebee-ai.github.io/flowsmith/report/): the dashboard built from the reporting marts
+- [**Failure analysis**](https://github.com/neo-bumblebee-ai/flowsmith/blob/main/docs/FAILURE_ANALYSIS.md): how 3/7 became 7/7
+- [**Ablations**](https://github.com/neo-bumblebee-ai/flowsmith/blob/main/docs/ABLATIONS.md): what a cheaper reviewer really costs
+
+---
+
+## Open source
+
+Fixes merged into the data tools I use:
+
+- **Delta Lake** (delta-rs): [expose `max_row_group_bytes` in WriterProperties](https://github.com/delta-io/delta-rs/pull/5193) · [depend on datafusion with `default-features = false`](https://github.com/delta-io/delta-rs/pull/5199)
+- **Apache Iceberg** (iceberg-python): [render CLI metadata as literal text instead of Rich markup](https://github.com/apache/iceberg-python/pull/4660)
+- **SQLFluff**: [CV11: parenthesize shorthand casts before a subscript](https://github.com/sqlfluff/sqlfluff/pull/9422)
+
+More in review across dbt, Astronomer Cosmos, Delta Lake, Iceberg and SQLFluff: [all pull requests](https://github.com/pulls?q=is%3Apr+author%3Aneo-bumblebee-ai+-user%3Aneo-bumblebee-ai).
+
+---
+
+## Building in public
+
+| Project | What it shows |
+| --- | --- |
+| [FlowSmith](https://github.com/neo-bumblebee-ai/flowsmith) | Agent harness with guardrails, hidden-test evals, cost tracking and ablations |
+| [Finance RAG: Ask My 10-Ks](https://github.com/neo-bumblebee-ai/finance-rag) | Cited answers over SEC filings, with a RAGAS gate in CI that blocks a merge when quality drops |
+| [Vectorless RAG](https://github.com/neo-bumblebee-ai/vectorless-rag) | BM25 retrieval with no embeddings and no vector store |
+| [Agentic RAG with LangGraph](https://github.com/neo-bumblebee-ai/agentic-rag-langgraph) | A self-correcting loop over hybrid BM25 and dense retrieval |
+| [Traditional RAG Pipeline](https://github.com/neo-bumblebee-ai/traditional-rag-pipeline) | Local classical RAG: chunking, embeddings, ChromaDB and Ollama |
+| [Databricks AI Engineering Challenge](https://github.com/neo-bumblebee-ai/databricks-ai-engineering-challenge) | 14-day lakehouse: medallion pipeline, Delta Lake, MLflow, Genie and Mosaic AI |
+| [FMUCD Facility Maintenance Analytics](https://github.com/neo-bumblebee-ai/fmucd-facility-maintenance-analytics) | Medallion model and a ranked work-order risk queue |
 
 ---
 
 ## Experience
 
-**Principal Data Architect — Data Engineering** · Vixxo · *Aug 2022 – Present*
+**Principal Data Architect, Data Engineering** · Vixxo · *Aug 2022 – Present*
+I lead data engineering and architecture for the enterprise data warehouse behind analytics for 300+ users. I designed an AI-agent engineering system (a harness, role-based skills and repeatable loops) that builds, tests and ships production data pipelines under human-approved guardrails.
 
-Lead data engineering and architecture for the enterprise data warehouse behind VixxoLens, Power BI, and BusinessObjects for 300+ users. I designed an AI-agent engineering system in Cursor — a harness, role-based skills, and repeatable loops — that builds, tests, and ships production data pipelines under human-approved guardrails.
+**Technology Lead** · Infosys · *Dec 2010 – Aug 2022* · Phoenix, Toronto, Dubai, Amsterdam, Pune, Mumbai
 
-**Technology Lead** · Infosys · *Dec 2010 – Aug 2022*
-
-**Software Engineer — Data Integration** · Tech Mahindra · *May 2008 – Nov 2010*
-
----
-
-## Flagship — [Finance RAG: Ask My 10-Ks](https://github.com/neo-bumblebee-ai/finance-rag)
-
-Production RAG for public-company 10-Ks and 10-Qs from SEC EDGAR. A question comes back as a structured answer: claims, a confidence score, and a decision recommendation, with every claim tied to a source.
-
-- **Evals in CI.** Every pull request runs a 25-question RAGAS gate. The merge is blocked if faithfulness drops below 0.85, answer relevancy below 0.80, context precision below 0.78, or context recall below 0.75.
-- **Guardrails.** A scope filter and a safety filter (LangChain, gpt-4o-mini) run before GPT-4o, so out-of-scope and unsafe queries never reach the model.
-- **Observability.** Langfuse records cost, latency, and confidence on every request. LangSmith keeps the RAGAS trend.
-- **Citations.** Each claim maps to ticker, filing type, filing date, and page, for example `[AAPL, 10-K, 2024-11-01, Page 3]`.
-
-Retrieval is hybrid BM25 + FAISS with reciprocal rank fusion, then a Cohere rerank, so tickers and exact financial terms survive embedding.
-
----
-
-## Projects
-
-| Part | Project | Focus | Status |
-|------|---------|-------|--------|
-| — | [Databricks AI Engineering Challenge](https://github.com/neo-bumblebee-ai/databricks-ai-engineering-challenge) | 14-day lakehouse: medallion pipeline, Delta Lake, MLflow, Genie, and Mosaic AI | Shipped |
-| — | [FMUCD Facility Maintenance Analytics](https://github.com/neo-bumblebee-ai/fmucd-facility-maintenance-analytics) | Databricks capstone: medallion model and a ranked long-duration work-order risk queue | Shipped |
-| 2 | [Traditional RAG Pipeline](https://github.com/neo-bumblebee-ai/traditional-rag-pipeline) | Local classical RAG: chunking, embeddings, ChromaDB, and Ollama | Shipped |
-| 3 | [Agentic RAG with LangGraph](https://github.com/neo-bumblebee-ai/agentic-rag-langgraph) | Self-correcting LangGraph loop; hybrid BM25 and dense retrieval with RRF | Shipped |
-| 4 | [Vectorless RAG](https://github.com/neo-bumblebee-ai/vectorless-rag) | BM25 retrieval with no embeddings and no vector store | Shipped |
-| 5 | [Finance RAG — Ask My 10-Ks](https://github.com/neo-bumblebee-ai/finance-rag) | Cited SEC-filing answers, RAGAS gate in CI, guardrails, observability | Shipped |
-| — | Now building in public: Software Factory | Spec-in, tested-PR-out agent harness with skills, MCP tools, guardrails, and evals | In progress |
-
-Part numbers follow the repositories. The numbered series starts at Part 2. Vectorless RAG is Part 4. Finance RAG is Part 5 here so each number is used once; its repository README still says Part 4.
+**Software Engineer, Data Integration** · Tech Mahindra · *May 2008 – Nov 2010*
 
 ---
 
 ## Stack
 
-**Agents** — Python, Cursor, MCP, LangChain, LangGraph, OpenAI, RAGAS, Langfuse, LangSmith
-**Data** — AWS (Glue, Step Functions, S3, IAM, CloudWatch), Databricks, PySpark, Delta Lake, Oracle, PostgreSQL
-**BI** — Power BI, BusinessObjects
-**Delivery** — GitHub, Linear, Docker, GitHub Actions
+**Agents and evals:** Python, Claude, Claude Code, MCP, LangGraph, RAGAS, Langfuse
+**Data:** SQL, DuckDB, PySpark, Delta Lake, Databricks, Kafka, AWS (Glue, Step Functions, S3), Oracle, PostgreSQL
+**Delivery:** GitHub Actions, Docker, Linear
