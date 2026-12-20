@@ -15,9 +15,10 @@ A six-agent harness that turns a data-engineering spec into a tested, reviewed p
 | | |
 | --- | --- |
 | **First live run** | 3 of 7 specs passed. Every failure was in my harness, not the model. |
-| **After fixing the harness** | 7 of 7, each on the first attempt, same model, no prompt changes. |
-| **Today** | 12 of 12 specs pass live on Claude Opus 5.5, graded by 47 hidden tests. |
-| **Testing the tests** | I planted 350 bugs in the reference code. The hidden tests caught 71%. I strengthened them to 91% and re-ran everything. |
+| **After fixing the harness** | 7 of 7, then 12 of 12, same model, no prompt changes. |
+| **The correction** | I found my harness had been showing the tests to the coding agent. I hid them, relabelled every earlier result, and re-ran. |
+| **Today, tests hidden** | Three hard specs, three rounds per model: Opus 5.5 passed 9 of 9 on the first try, Sonnet 5.5 9 of 9 with retries, Haiku 5.5 7 of 9. Cost per spec: $1.64, $0.61, $0.07. |
+| **Testing the tests** | I planted 424 bugs in the reference code. The hidden tests caught 71% at first and 92% now. The hard specs are also graded on random feeds. |
 | **Variance** | The hardest spec run five times: 4 of 5. Reported as measured. |
 | **Cost** | Every run priced per agent. One ablation cut review cost from $2.22 to $0.10 and showed where that cost went instead. |
 
